@@ -1,5 +1,5 @@
 # 2390. 从字符串中移除星号
-'''
+"""
 给你一个包含若干星号 * 的字符串 s 。
 
 在一步操作中，你可以：
@@ -10,12 +10,9 @@
 
 返回移除 所有 星号之后的字符串。
 
-注意：
-
- 生成的输入保证总是可以执行题面中描述的操作。
-
- 可以证明结果字符串是唯一的。
-'''
+【解题思路】
+1. 遇到星号就pop，同时还要判断stack是否为空
+"""
 
 from typing import *
 from collections import *
@@ -25,13 +22,24 @@ from math import *
 import bisect
 import heapq
 
+
 class Solution(object):
     def removeStars(self, s):
         """
         :type s: str
         :rtype: str
         """
+        stack = []
+        for i in s:
+            if stack and i == "*":
+                stack.pop()
+            else:
+                stack.append(i)
+        return "".join(stack)
+
 
 # 快速测试验证
 if __name__ == "__main__":
     solution = Solution()
+    print(solution.removeStars(s="leet**cod*e"))
+    print(solution.removeStars(s="erase*****"))

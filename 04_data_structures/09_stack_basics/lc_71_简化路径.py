@@ -1,5 +1,5 @@
 # 71. 简化路径
-'''
+"""
 给你一个字符串 path ，表示指向某一文件或目录的 Unix 风格 绝对路径 （以 '/' 开头），请你将其转化为 更加简洁的规范路径。
 
 在 Unix 风格的文件系统中规则如下：
@@ -23,69 +23,10 @@
  此外，路径仅包含从根目录到目标文件或目录的路径上的目录（即，不含 '.' 或 '..'）。
 
 返回简化后得到的 规范路径 。
+【解题思路】
+1. 用/切分，会出现空字符串，..及以上返回上一级
 
- 
-
-示例 1：
-
-输入：path = "/home/"
-
-输出："/home"
-
-解释：
-
-应删除尾随斜杠。
-
-示例 2：
-
-输入：path = "/home//foo/"
-
-输出："/home/foo"
-
-解释：
-
-多个连续的斜杠被单个斜杠替换。
-
-示例 3：
-
-输入：path = "/home/user/Documents/../Pictures"
-
-输出："/home/user/Pictures"
-
-解释：
-
-两个点 ".." 表示上一级目录（父目录）。
-
-示例 4：
-
-输入：path = "/../"
-
-输出："/"
-
-解释：
-
-不可能从根目录上升一级目录。
-
-示例 5：
-
-输入：path = "/.../a/../b/c/../d/./"
-
-输出："/.../b/d"
-
-解释：
-
-"..." 在这个问题中是一个合法的目录名。
-
- 
-
-提示：
-
- 1 <= path.length <= 3000
-
- path 由英文字母，数字，'.'，'/' 或 '_' 组成。
-
- path 是一个有效的 Unix 风格绝对路径。
-'''
+"""
 
 from typing import *
 from collections import *
@@ -95,13 +36,28 @@ from math import *
 import bisect
 import heapq
 
+
 class Solution(object):
     def simplifyPath(self, path):
         """
         :type path: str
         :rtype: str
         """
+        stack = []
+        for i in path.split("/"):
+            if i == "" or i == ".":
+                continue
+            elif i == "..":
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(i)
+        return "/" + "/".join(stack)
+
 
 # 快速测试验证
 if __name__ == "__main__":
     solution = Solution()
+    print(solution.simplifyPath(path="/home/"))
+    print(solution.simplifyPath(path="/home//foo/"))
+    print(solution.simplifyPath(path="/home/user/Documents/../Pictures"))
